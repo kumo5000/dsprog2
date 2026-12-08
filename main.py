@@ -232,7 +232,7 @@ class CalcApp(ft.Container):
 
 
 def main(page: ft.Page):
-    page.title = "Appleの電卓のパクリ"
+    page.title = "簿記特化型電卓"
     calc = CalcApp()
     page.add(calc)
 
