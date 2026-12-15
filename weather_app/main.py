@@ -212,7 +212,7 @@ def main(page: ft.Page):
 
         page.update()
 
-    # 左側の地域一覧を作る
+    # (左側の地域一覧を作る)
     area_data = get_json(AREA_URL)
     offices = area_data["offices"]
     area_tiles = [ft.Text("地域を選択", size=18, color=ft.Colors.WHITE)]
