@@ -159,11 +159,12 @@ def main(page: ft.Page):
             weekly = data[1]["timeSeries"]
             dates = weekly[0]["timeDefines"]
             weather_codes = weekly[0]["areas"][0]["weatherCodes"]
+            pops = weekly[0]["areas"][0]["pops"]
             temps_min = weekly[1]["areas"][0]["tempsMin"]
             temps_max = weekly[1]["areas"][0]["tempsMax"]
 
-            for date, weather_code, temp_min, temp_max in zip(
-                dates, weather_codes, temps_min, temps_max
+            for date, weather_code, pop, temp_min, temp_max in zip(
+                dates, weather_codes, pops, temps_min, temps_max
             ):
                 icon, weather_name = WEATHER_CODES.get(
                     weather_code, ("200.svg", weather_code)
@@ -182,6 +183,10 @@ def main(page: ft.Page):
                                     height=80,
                                 ),
                                 ft.Text(weather_name, size=16),
+                                ft.Text(
+                                    f"降水確率 {pop}%" if pop else "降水確率 --%",
+                                    color=ft.Colors.BLUE_GREY_700,
+                                ),
                                 ft.Row(
                                     alignment=ft.MainAxisAlignment.CENTER,
                                     controls=[
